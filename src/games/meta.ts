@@ -57,6 +57,7 @@ import { QAIMA_INFO } from '@/shared/games/qaima';
 import { TRAIN_INFO } from '@/shared/games/train';
 import { SILSILA_INFO } from '@/shared/games/silsila';
 import { BOMB_INFO } from '@/shared/games/bomb';
+import { ANDAR_INFO } from '@/shared/games/andar';
 import type { IconName } from '@/art/icons';
 import type { AllSettings, GameId } from '@/shared/protocol';
 import { GAME_ALIASES, HIDDEN_GAMES, MIN_PLAYERS } from '@/shared/protocol';
@@ -157,6 +158,7 @@ export const GAMES: Record<GameId, GameMeta> = {
   train: { id: 'train', minPlayers: MIN_PLAYERS.train, ...TRAIN_INFO },
   silsila: { id: 'silsila', minPlayers: MIN_PLAYERS.silsila, ...SILSILA_INFO },
   bomb: { id: 'bomb', minPlayers: MIN_PLAYERS.bomb, ...BOMB_INFO },
+  andar: { id: 'andar', minPlayers: MIN_PLAYERS.andar, ...ANDAR_INFO },
   imposter: {
     id: 'imposter',
     title: 'الدخيل',
@@ -644,7 +646,7 @@ export const GAMES: Record<GameId, GameMeta> = {
   },
 };
 
-export const GAME_ORDER: GameId[] = (['imposter', 'names', 'ronda', 'kanza', 'tris', 'konkan', 'rami', 'baloot', 'touti', 'unoflip', 'hez2', 'headsup', 'taboo', 'potato', 'werewolf', 'codenames', 'draw', 'teledraw', 'story', 'oneword', 'ludo', 'dama', 'estate', 'huroof', 'quiz', 'whois', 'surah', 'hajj', 'ladders', 'connect4', 'chess', 'billiards', 'kdab', 'wave', 'wordle', 'kharbga', 'battleship', 'xo', 'sudoku', 'trivia', 'estimate', 'truefalse', 'flags', 'memory', 'fast', 'phase10', 'scrabble', 'charades', 'spy', 'survey', 'dots', 'mancala', 'catan', 'carca', 'blocks', 'codebreak', 'boggle', 'qquote', 'tajweed', 'asma', 'steps', 'mapquiz', 'prophets', 'mosque', 'qcond', 'guesswho', 'clue', 'triangles', 'realms', 'balloons', 'kalim', 'domino', 'tawla', 'qamus', 'mind', 'coup', 'million', 'rawabit', 'khalia', 'tartib', 'akbar', 'mathal', 'ayna', 'balad', 'emoji', 'arjah', 'cross', 'makki', 'qaima', 'train', 'silsila', 'bomb'] as GameId[]).filter((id) => !HIDDEN_GAMES.includes(id));
+export const GAME_ORDER: GameId[] = (['imposter', 'names', 'ronda', 'kanza', 'tris', 'konkan', 'rami', 'baloot', 'touti', 'unoflip', 'hez2', 'headsup', 'taboo', 'potato', 'werewolf', 'codenames', 'draw', 'teledraw', 'story', 'oneword', 'ludo', 'dama', 'estate', 'huroof', 'quiz', 'whois', 'surah', 'hajj', 'ladders', 'connect4', 'chess', 'billiards', 'kdab', 'wave', 'wordle', 'kharbga', 'battleship', 'xo', 'sudoku', 'trivia', 'estimate', 'truefalse', 'flags', 'memory', 'fast', 'phase10', 'scrabble', 'charades', 'spy', 'survey', 'dots', 'mancala', 'catan', 'carca', 'blocks', 'codebreak', 'boggle', 'qquote', 'tajweed', 'asma', 'steps', 'mapquiz', 'prophets', 'mosque', 'qcond', 'guesswho', 'clue', 'triangles', 'realms', 'balloons', 'kalim', 'domino', 'tawla', 'qamus', 'mind', 'coup', 'million', 'rawabit', 'khalia', 'tartib', 'akbar', 'mathal', 'ayna', 'balad', 'emoji', 'arjah', 'cross', 'makki', 'qaima', 'train', 'silsila', 'bomb', 'andar'] as GameId[]).filter((id) => !HIDDEN_GAMES.includes(id));
 
 // an old id (a game merged into another one, e.g. in a stored tournament) still shows the game it became
 for (const [old, { game }] of Object.entries(GAME_ALIASES)) Object.defineProperty(GAMES, old, { value: GAMES[game], enumerable: false });
@@ -654,7 +656,7 @@ export const GAME_GROUPS: { title: string; short: string; icon: IconName; games:
   { title: 'ألعاب الكلام والضحك', short: 'كلام وضحك', icon: 'chat', games: ['imposter', 'headsup', 'taboo', 'potato', 'werewolf', 'draw', 'teledraw', 'story', 'wave', 'charades', 'spy', 'survey', 'qamus', 'codenames', 'arjah'] },
   { title: 'ألعاب الكلمات', short: 'كلمات', icon: 'book', games: ['names', 'codenames', 'oneword', 'wordle', 'scrabble', 'boggle', 'qcond', 'balloons', 'kalim', 'rawabit', 'khalia', 'qamus', 'taboo', 'huroof', 'cross'] },
   { title: 'ألعاب إسلامية', short: 'إسلامية', icon: 'moon', games: ['huroof', 'quiz', 'whois', 'surah', 'qquote', 'wordle', 'tajweed', 'asma', 'steps', 'mapquiz', 'prophets', 'mosque', 'hajj', 'ladders', 'makki'] },
-  { title: 'معلومات وثقافة', short: 'معلومات', icon: 'globe', games: ['estimate', 'truefalse', 'flags', 'trivia', 'huroof', 'million', 'mapquiz', 'whois', 'tartib', 'akbar', 'mathal', 'ayna', 'balad', 'emoji', 'qaima'] },
+  { title: 'معلومات وثقافة', short: 'معلومات', icon: 'globe', games: ['estimate', 'truefalse', 'flags', 'trivia', 'huroof', 'million', 'mapquiz', 'whois', 'tartib', 'akbar', 'mathal', 'ayna', 'balad', 'emoji', 'qaima', 'andar'] },
   { title: 'ألعاب اللوحة', short: 'لوحة ونرد', icon: 'layers', games: ['catan', 'carca', 'estate', 'ludo', 'blocks', 'dama', 'kharbga', 'chess', 'billiards', 'connect4', 'battleship', 'clue', 'domino', 'tawla', 'train'] },
   { title: 'ذكاء وذاكرة', short: 'ذكاء', icon: 'bolt', games: ['fast', 'trivia', 'memory', 'sudoku', 'xo', 'dots', 'mancala', 'codebreak', 'guesswho', 'triangles', 'mind', 'rawabit', 'chess', 'khalia', 'silsila'] },
   { title: 'ألعاب الورق', short: 'الورق', icon: 'cards', games: ['ronda', 'kanza', 'tris', 'baloot', 'touti', 'konkan', 'kdab', 'unoflip', 'hez2', 'phase10', 'rami', 'realms', 'coup', 'mind', 'bomb'] },

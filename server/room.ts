@@ -100,6 +100,7 @@ import { qaima } from './games/qaima';
 import { train } from './games/train';
 import { silsila } from './games/silsila';
 import { bomb } from './games/bomb';
+import { andar } from './games/andar';
 import { guesswho } from './games/guesswho';
 import { clue } from './games/clue';
 import { triangles } from './games/triangles';
@@ -234,6 +235,7 @@ const MODULES: Record<GameId, AnyModule> = {
   train,
   silsila,
   bomb,
+  andar,
 };
 const MAX_PLAYERS = 20;
 /** A person offline this long on a bot-capable game gets a bot playing for them until they're back. */

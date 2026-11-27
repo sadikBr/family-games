@@ -64,6 +64,7 @@ import { QaimaSettings } from './qaima';
 import { TrainSettings } from './train';
 import { SilsilaSettings } from './silsila';
 import { BombSettings } from './bomb';
+import { AndarSettings } from './andar';
 import { ProphetsSettings } from './prophets';
 import { MosqueSettings } from './mosque';
 import { Hez2Settings } from './hez2';
@@ -199,6 +200,8 @@ export function GameSettings({ room, editable }: { room: RoomView; editable: boo
       return <SilsilaSettings room={room} editable={editable} />;
     case 'bomb':
       return <BombSettings room={room} editable={editable} />;
+    case 'andar':
+      return <AndarSettings room={room} editable={editable} />;
     case 'imposter': {
       const { settings, change } = settingsFor(room, 'imposter');
       const question = settings.mode === 'question';

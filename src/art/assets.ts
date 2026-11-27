@@ -22,6 +22,7 @@ export const AVATAR_IMG: Record<string, number> = {
 
 export const GAME_IMG: Record<string, number> = {
   'akbar': require('../../assets/art/games/akbar.webp'),
+  'andar': require('../../assets/art/games/andar.webp'),
   'arjah': require('../../assets/art/games/arjah.webp'),
   'asma': require('../../assets/art/games/asma.webp'),
   'ayna': require('../../assets/art/games/ayna.webp'),

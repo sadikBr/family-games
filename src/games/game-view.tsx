@@ -73,6 +73,7 @@ import { QaimaGame } from './qaima';
 import { TrainGame } from './train';
 import { SilsilaGame } from './silsila';
 import { BombGame } from './bomb';
+import { AndarGame } from './andar';
 import { ProphetsGame } from './prophets';
 import { MosqueGame } from './mosque';
 import { RamiGame } from './rami';
@@ -273,6 +274,8 @@ export function GameView({ room, view }: { room: RoomView; view: View }) {
       return <SilsilaGame room={room} view={view} />;
     case 'bomb':
       return <BombGame room={room} view={view} />;
+    case 'andar':
+      return <AndarGame room={room} view={view} />;
     case 'draw':
       return <DrawGame room={room} view={view} />;
   }
